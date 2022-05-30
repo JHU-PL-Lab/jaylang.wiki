@@ -35,17 +35,17 @@ make test
 
 # Code
 
-## `Sato-main`
+## Sato-main
 
 `Sato.()` calls `Sato.run_generation` with mode `Type_checking | Test_generation`.
 
 `Sato.run_generation` calls `Generator.generate_answers` with hook `generation_callback : Ans.t -> unit`.
 
-## `Answer-generation`
+## Answer-generation
 
 `Generator.generate_answers` calls ``Generator.take_steps` to perform the step function. It's a step wrapper for `Symbolic-interpreter.Interpreter.step`
 
-## `Symbolic-interpreter`
+## Symbolic-interpreter
 
 Noting `Symbolic-interpreter` doesn't depend on `Answer-generation`. Instead, SATO adds `Error` collections in `Symbolic-interpreter.Interpreter.step`.
 
