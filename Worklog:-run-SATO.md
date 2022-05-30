@@ -23,6 +23,8 @@ make sato
 
 # Tests
 
+You can comment out `test/test.ml` line 8 `Test_ddpa.tests;` to just test SATO.
+
 ```shell
 make test
 
