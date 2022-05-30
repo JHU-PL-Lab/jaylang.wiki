@@ -15,13 +15,13 @@ The commands are
 make sato
 ```
 
-# Examples
+# Example
 
 ```shell
 ./sato test/test-sources/natodefa-types/alias.natodefa
 ```
 
-# Tests
+# Test
 
 You can comment out `test/test.ml` line 8 `Test_ddpa.tests;` to just test SATO.
 
@@ -32,3 +32,13 @@ make test
 ./_build/default/test/test.exe -list-test
 ./_build/default/test/test.exe 
 ```
+
+# Code
+
+## `sato-main`
+
+`Sato.()` calls `Sato.run_generation` with mode `Type_checking | Test_generation`.
+
+`Sato.run_generation` calls `Generator.generate_answers` with hook `generation_callback : Ans.t -> unit`.
+
+## `Answer-generation`
