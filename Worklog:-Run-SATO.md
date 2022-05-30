@@ -33,7 +33,7 @@ make test
 ./_build/default/test/test.exe 
 ```
 
-# Code
+# Code (for workflow)
 
 ## Sato-main
 
@@ -54,3 +54,12 @@ In my patch, the `Error` is moved from `Odefa.Ast` to `Nat_odefa.Ast` (I forgot 
 In `interpreter.ml`, the rule handlers are extracted out into `(Interpreter.)rule_computations` from `(Interpreter.)lookup`.
 
 In `rule_computations`, each rule handlers call `record_visited_clause`. For `Abort` rules, `record_abort_point` is called.
+
+# Code (for multi-targets)
+
+> `Sato.()` calls `Sato.run_generation` with mode `Type_checking | Test_generation`.
+
+Each mode uses one first-class module of `Generator.Generator` as `Sato.run_generation`'s first argument (in `sato.ml`)
+
+- `(module Generator.Make(Generator_answer.Natodefa_type_errors): Generator.Generator)`
+- `(module Generator.Make(Generator_answer.Input_sequence): Generator.Generator)`
