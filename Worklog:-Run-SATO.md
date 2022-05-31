@@ -69,8 +69,24 @@ just converting the result to get the prompting answer to users (`answer_from_re
 
 In `Sato.run_generation`, the `target_vars` is computed by `get_target_vars`:
 
-1. if `args.args_target_var` is set, use that var
-2. if `None`, use `Interpreter_environment.list_instrument_conditionals expr`, that are `abort_val.abort_conditional_ident` in `enum_all_aborts_in_expr`.
+1. If `args.args_target_var` is set, use that var
+2. If `None`, use `Interpreter_environment.list_instrument_conditionals expr`, that are `abort_val.abort_conditional_ident` in `enum_all_aborts_in_expr`.
 
 `Generator.create` uses the first target var to start the interpreter and store all the target vars in `gen_target_vars`.
 
+`gen_target_vars` are passed into `Generator.take_steps` (inner step function) as `x_list`.
+
+`take_steps` drives the step based on the current state (`gen_ref : generator_reference`), that is
+
+1. If `#results` reach the `max_res`, exit
+2. If `#steps` reach the `max_step_pre_task`, exit or `Interpreter.start` the next target
+3. Else, step the current target, and eliminate visited vars in the target vars.
+
+The visited information is passed in as:
+
+1. `Symbolic_monad.record_visited_clause` appends `log_visited_clauses = Ident_set.singleton ident;`
+2. Any logs are merged in the monadic merging with other log details.
+3. Log details are passed to the evaluation step result `evaluation_result` by `er_visited_clauses = log.log_visited_clauses`
+4. The evaluation step result is passed to the interpreter step result by `er_visited = `eval_result.M.er_visited_clauses`
+
+tldr; the visited is passed along `symbolic_monad`, `evaluation` `interpreter`, and to be filtered in `Generator.take_steps`.
