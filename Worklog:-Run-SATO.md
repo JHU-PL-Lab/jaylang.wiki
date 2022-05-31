@@ -88,6 +88,6 @@ The visited information is passed in as:
 1. `Symbolic_monad.record_visited_clause` appends `log_visited_clauses = Ident_set.singleton ident;`
 2. Any logs are merged in the monadic merging with other log details.
 3. Log details are passed to the evaluation step result `evaluation_result` by `er_visited_clauses = log.log_visited_clauses`
-4. The evaluation step result is passed to the interpreter step result by `er_visited = `eval_result.M.er_visited_clauses`
+4. The evaluation step result is passed to the interpreter step result by `er_visited = eval_result.M.er_visited_clauses`
 
 Therefore, the visited nodes are passed along `symbolic_monad`, `evaluation` `interpreter`, and are used to filter target vars in `Generator.take_steps`.
