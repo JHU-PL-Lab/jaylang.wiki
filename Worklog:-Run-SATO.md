@@ -49,7 +49,7 @@ make test
 
 Noting `Symbolic-interpreter` doesn't depend on `Answer-generation`. Instead, SATO adds `Error` collections in `Symbolic-interpreter.Interpreter.step`.
 
-In my patch, the `Error` is moved from `Odefa.Ast` to `Nat_odefa.Ast` (I forgot why I did this). However, both works.
+In my patch, the `Error` is moved from `Odefa.Ast` to `Nat_odefa.Ast` (I forgot why I did this). However, both work.
 
 In `interpreter.ml`, the rule handlers are extracted out into `(Interpreter.)rule_computations` from `(Interpreter.)lookup`.
 
