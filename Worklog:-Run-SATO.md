@@ -66,3 +66,11 @@ Each mode uses one first-class module of `Generator.Generator` as `Sato.run_gene
 
 `Natodefa_type_errors` and `Input_sequence` are of module type `Generator_answer.Answer`. Themselves are less interesting, 
 just converting the result to get the prompting answer to users (`answer_from_result`)
+
+In `Sato.run_generation`, the `target_vars` is computed by `get_target_vars`:
+
+1. if `args.args_target_var` is set, use that var
+2. if `None`, use `Interpreter_environment.list_instrument_conditionals expr`, that are `abort_val.abort_conditional_ident` in `enum_all_aborts_in_expr`.
+
+`Generator.create` uses the first target var to start the interpreter and store all the target vars in `gen_target_vars`.
+
