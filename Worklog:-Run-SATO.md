@@ -63,3 +63,6 @@ Each mode uses one first-class module of `Generator.Generator` as `Sato.run_gene
 
 - `(module Generator.Make(Generator_answer.Natodefa_type_errors): Generator.Generator)`
 - `(module Generator.Make(Generator_answer.Input_sequence): Generator.Generator)`
+
+`Natodefa_type_errors` and `Input_sequence` are of module type `Generator_answer.Answer`. Themselves are less interesting, 
+just converting the result to get the prompting answer to users (`answer_from_result`)
