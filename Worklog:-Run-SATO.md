@@ -82,6 +82,7 @@ In `Sato.run_generation`, the `target_vars` is computed by `get_target_vars`:
 2. If `#steps` reach the `max_step_pre_task`, exit or `Interpreter.start` the next target
 3. Else, step the current target, and eliminate visited vars in the target vars.
 
+
 The visited information is passed in as:
 
 1. `Symbolic_monad.record_visited_clause` appends `log_visited_clauses = Ident_set.singleton ident;`
@@ -89,4 +90,4 @@ The visited information is passed in as:
 3. Log details are passed to the evaluation step result `evaluation_result` by `er_visited_clauses = log.log_visited_clauses`
 4. The evaluation step result is passed to the interpreter step result by `er_visited = `eval_result.M.er_visited_clauses`
 
-tldr; the visited is passed along `symbolic_monad`, `evaluation` `interpreter`, and to be filtered in `Generator.take_steps`.
+Therefore, the visited nodes are passed along `symbolic_monad`, `evaluation` `interpreter`, and are used to filter target vars in `Generator.take_steps`.**
