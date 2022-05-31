@@ -43,7 +43,7 @@ make test
 
 ## Answer-generation
 
-`Generator.generate_answers` calls ``Generator.take_steps` to perform the step function. It's a step wrapper for `Symbolic-interpreter.Interpreter.step`
+`Generator.generate_answers` calls `Generator.take_steps` to perform the step function. It's a step wrapper for `Symbolic-interpreter.Interpreter.step`
 
 ## Symbolic-interpreter
 
