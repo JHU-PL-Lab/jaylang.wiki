@@ -19,6 +19,7 @@ make sato
 
 ```shell
 ./sato test/test-sources/natodefa-types/alias.natodefa
+./sato --mode=input -t target assert.odefa
 ```
 
 # Test
