@@ -217,7 +217,9 @@ No further control flows exist.
 
 ## Summary
 
-1. `assume` will be renamed to `assert` in the project later.
-2. `abort` is not free at any place.
-
+1. Natodefa has `assume e` and `assert e`.
+2. Odefa has `assume x` and `abort`.
+3. `Natodefa.assume` is translated to `Odefa.assume` as a clause to bring extra constraint.
+4. `Natodefa.assert` is translated to a condition whose else-block contains just one `about` clause.
+5. In Odefa, `abort` are not free to use in other places.
 
