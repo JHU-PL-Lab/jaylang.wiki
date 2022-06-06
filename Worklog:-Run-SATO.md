@@ -156,6 +156,36 @@ Program is ill-formed.
 * (Ast_wellformedness.Invalid_abort z)
 ```
 
+## `assume.natodefa`
+```
+let z = assume true in
+let target = 1 in target
+```
+
+```
+⨯ ./sato --mode=input -t target belief/assert.natodefa
+* Input sequence: []
+* Found in 72 steps
+--------------------
+1 input found.
+No further control flows exist.
+```
+
+## `assert.natodefa`
+```
+let z = assert true in
+let target = 1 in target
+```
+
+```
+./sato --mode=input -t target belief/assert.natodefa
+* Input sequence: []
+* Found in 72 steps
+--------------------
+1 input found.
+No further control flows exist.
+```
+
 ## Summary
 
 1. `assume` will be renamed to `assert` in the project later.
