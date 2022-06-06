@@ -171,6 +171,18 @@ let target = 1 in target
 No further control flows exist.
 ```
 
+```
+⨯ ./translator  < belief/assume.natodefa
+
+  bool~0 = true;
+  assume~1 = assume bool~0;
+  z = assume~1;
+  int~2 = 1;
+  target = int~2;
+  var~3 = target;
+  ~result = var~3
+```
+
 ## `assert.natodefa`
 ```
 let z = assert true in
@@ -184,6 +196,23 @@ let target = 1 in target
 --------------------
 1 input found.
 No further control flows exist.
+```
+
+```
+⨯ ./translator  < belief/assert.natodefa
+
+  bool~0 = true;
+  assert_pred~1 = bool~0;
+  m~7 = assert_pred~1 ~ bool;
+  assert_res~2 = m~7 ? (
+                          c_cond~8 = assert_pred~1 ? (assert_res_true~3 = {}) : 
+                                                       (ab~4 = abort)
+                         ) : (ab~9 = abort);
+  z = assert_res~2;
+  int~5 = 1;
+  target = int~5;
+  var~6 = target;
+  ~result = var~6
 ```
 
 ## Summary
