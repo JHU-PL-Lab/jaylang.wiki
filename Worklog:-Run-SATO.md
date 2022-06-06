@@ -92,3 +92,69 @@ The visited information is passed in as:
 4. The evaluation step result is passed to the interpreter step result by `er_visited = eval_result.M.er_visited_clauses`
 
 Therefore, the visited nodes are passed along `symbolic_monad`, `evaluation` `interpreter`, and are used to filter target vars in `Generator.take_steps`.
+
+# On Belief
+
+Here are a few examples running in SATO's input mode
+
+`belif/assume.odefa`
+```
+x = input;
+t = true;
+z = assume t;
+target = x;
+```
+
+```
+⨯ ./sato --mode=input -t target belief/assume.odefa                                                                      15:06:42
+* Input sequence: [0]
+* Found in 21 steps
+--------------------
+1 input found.
+No further control flows exist.
+```
+
+`assume_fail.odefa`
+```
+x = input;
+f = false;
+z = assume f;
+target = x;
+```
+
+```
+⨯ ./sato --mode=input -t target belief/assume_fail.odefa                                                                 15:08:34
+No inputs found.
+No further control flows exist.
+```
+
+`abort.odefa`
+```
+x = input;
+t = true;
+z = t ? (zt = 2) : (zf = abort);
+target = z;
+```
+
+```
+⨯ ./sato --mode=input -t target belief/abort.odefa                                                                       15:06:31
+Program is ill-formed.
+* (Ast_wellformedness.Invalid_abort zf)
+```
+
+`abort_ill.odefa`
+```
+x = input;
+t = true;
+z = abort;
+target = x;
+```
+
+```
+⨯ ./sato --mode=input -t target belief/abort_ill.odefa                                                                   15:09:12
+Program is ill-formed.
+* (Ast_wellformedness.Invalid_abort z)
+```
+
+
+
