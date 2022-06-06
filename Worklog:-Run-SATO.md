@@ -156,5 +156,9 @@ Program is ill-formed.
 * (Ast_wellformedness.Invalid_abort z)
 ```
 
+## Summary
+
+1. `assume` will be renamed to `assert` in the project later.
+2. `abort` is not free at any place.
 
 
