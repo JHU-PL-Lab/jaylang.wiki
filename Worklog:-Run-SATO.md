@@ -106,7 +106,7 @@ target = x;
 ```
 
 ```
-⨯ ./sato --mode=input -t target belief/assume.odefa                                                                      15:06:42
+⨯ ./sato --mode=input -t target belief/assume.odefa
 * Input sequence: [0]
 * Found in 21 steps
 --------------------
@@ -123,7 +123,7 @@ target = x;
 ```
 
 ```
-⨯ ./sato --mode=input -t target belief/assume_fail.odefa                                                                 15:08:34
+⨯ ./sato --mode=input -t target belief/assume_fail.odefa
 No inputs found.
 No further control flows exist.
 ```
@@ -137,7 +137,7 @@ target = z;
 ```
 
 ```
-⨯ ./sato --mode=input -t target belief/abort.odefa                                                                       15:06:31
+⨯ ./sato --mode=input -t target belief/abort.odefa
 Program is ill-formed.
 * (Ast_wellformedness.Invalid_abort zf)
 ```
@@ -151,7 +151,7 @@ target = x;
 ```
 
 ```
-⨯ ./sato --mode=input -t target belief/abort_ill.odefa                                                                   15:09:12
+⨯ ./sato --mode=input -t target belief/abort_ill.odefa
 Program is ill-formed.
 * (Ast_wellformedness.Invalid_abort z)
 ```
