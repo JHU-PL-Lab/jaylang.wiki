@@ -138,8 +138,11 @@ target = z;
 
 ```
 ⨯ ./sato --mode=input -t target belief/abort.odefa
-Program is ill-formed.
-* (Ast_wellformedness.Invalid_abort zf)
+* Input sequence: [0]
+* Found in 58 steps
+--------------------
+1 input found.
+No further control flows exist.
 ```
 
 ## `abort_ill.odefa`
